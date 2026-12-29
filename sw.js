@@ -1,13 +1,13 @@
 /* KOKO CENTRAL: cache khusus untuk laluan repository ini. */
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = 'koko-central-sktd-' + SCOPE.pathname + '-';
-const CACHE = PREFIX + 'v2';
+const CACHE = PREFIX + 'v3';
 const APP_SHELL = [
   './index.html','./manifest.webmanifest','./assets/lencana.webp',
   './assets/jata-negara.svg','./assets/sekolah.webp',
-  './assets/icons/icon-32.png','./assets/icons/icon-180.png',
-  './assets/icons/icon-192.png','./assets/icons/icon-512.png',
-  './assets/icons/icon-maskable-512.png'
+  './assets/icons/koko-sdaya-32.png','./assets/icons/koko-sdaya-180.png',
+  './assets/icons/koko-sdaya-192.png','./assets/icons/koko-sdaya-512.png',
+  './assets/icons/koko-sdaya-maskable-512.png'
 ].map(p => new URL(p, SCOPE).href);
 const HOME = new URL('./index.html', SCOPE).href;
 

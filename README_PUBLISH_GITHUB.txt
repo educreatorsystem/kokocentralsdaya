@@ -15,13 +15,13 @@ CARA PUBLISH KE GITHUB PAGES
 KANDUNGAN
 - Lencana SK Taman Daya asli: assets/lencana.webp (fail yang diberikan).
 - Jata Negara Malaysia: assets/jata-negara.svg (fail yang diberikan).
-- Ikon PWA baharu: piala 3D, buku, bintang dan warna navy/emas/merah.
+- Ikon PWA baharu: lencana rasmi SK Taman Daya, teks KOKO SDAYA dan bingkai navy/emas.
 - Manifest menyediakan ikon 192/512 dan ikon maskable Android; Apple Touch Icon 180.
 - Service worker cache fail dashboard dan 4 kategori takwim terbina dalam.
 - Statistik, makluman, penyegaran Google Sheets dan Google Sites tetap memerlukan internet
   dan akses seperti asal.
 - 4 kategori takwim menggunakan data terbina dalam yang disalin pada 28 Disember 2026;
   dashboard akan cuba menyegar melalui CSV jika akses dibenarkan.
-- assets/sekolah.webp masih imej ilustrasi pengganti versi asal ZIP; gantikan dengan foto
-  sebenar menggunakan nama/laluan sama jika ada.
+- Foto sebenar SK Taman Daya (Blok B) disediakan di assets/sekolah.webp. Header
+  menggunakan gradient responsif bagi memastikan nama sistem kekal jelas.
 - API dan fungsi dashboard asal tidak diubah.
