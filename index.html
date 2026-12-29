@@ -3,14 +3,14 @@
 <!--PWA--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5a0f20"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Koko Central"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><!--/PWA-->
 <title>Koko Central SK Taman Daya</title>
 <meta name="claude:search" content="Koko Central 2027, a 3D co-curriculum dashboard for SK Taman Daya. It opens with a short animation of cranes building the school, then shows a 3D campus map with pins that open modules, a colour-coded month calendar, and four schedules: koko meetings, koko activities, MSSD/MSSJ and monthly assemblies. Dates come straight from the school's Google Sheet. Premium maroon, gold and cream look with raised 3D buttons.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="image" href="mula-telefon.jpg" media="(max-width:700px)"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#2a0c14;--cream:#fff7e6;--gold:#f0bd4a;--gold2:#a86f12;--wine:#5a0f20;--deep:#33070f}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
+html{--mula:url(mula.jpg);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:radial-gradient(120% 700px at 50% 0,#7d1a30,transparent),linear-gradient(#5a0f20,#33070f 1500px);background-color:var(--deep);color:var(--cream);font:500 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.05}
-button,input,select{font:inherit}button{cursor:pointer}a.b3,a.pin{text-decoration:none}
+button,input,select{font:inherit}button{cursor:pointer}a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}a.b3,a.pin{text-decoration:none}
 svg{fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .wrap{max-width:1480px;margin:auto;padding-left:max(clamp(12px,2vw,28px),env(safe-area-inset-left));padding-right:max(clamp(12px,2vw,28px),env(safe-area-inset-right))}
@@ -43,8 +43,8 @@ header nav a{display:grid;place-items:center;min-height:48px;padding:0 22px;text
 .ctl [aria-pressed=false]{--c:#8f1c36;--s:#3f0713;color:#fff}
 .stage{container-type:inline-size;perspective:1500px}
 .map{position:relative;aspect-ratio:16/9;transform-style:preserve-3d;transition:transform .25s ease-out}
-.pic{position:absolute;inset:0;border-radius:24px;overflow:hidden;border:5px solid var(--gold);background:#5b8f3c url(mula.jpg) center/cover;box-shadow:inset 0 0 0 2px #fff6,0 12px 0 #8a5a10,0 34px 44px #000a}
-.pic>img,.pic>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.pic{position:absolute;inset:0;border-radius:24px;overflow:hidden;border:5px solid var(--gold);background:#5b8f3c var(--mula) center/cover;box-shadow:inset 0 0 0 2px #fff6,0 12px 0 #8a5a10,0 34px 44px #000a}
+.pic>img,.pic>video,.pic>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
 .pic .off{opacity:0}
 .cloud{position:absolute;width:38%;height:26%;border-radius:50%;background:#0a2a1c;opacity:.16;filter:blur(2.6cqw);left:-45%;animation:drift 46s linear infinite;pointer-events:none}
 .cloud+.cloud{top:52%;width:30%;height:20%;animation-duration:61s;animation-delay:-30s}
@@ -60,14 +60,39 @@ header nav a{display:grid;place-items:center;min-height:48px;padding:0 22px;text
 .mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px;margin:42px 0 0}
 .mods a{display:flex;align-items:center;gap:14px;text-align:left;min-height:84px;padding:12px 18px;font-size:clamp(16px,1.35vw,20px);line-height:1.2}
 .mods svg{width:50px;height:50px;padding:10px;border-radius:14px;background:#fff;color:var(--c);box-shadow:0 4px 0 #0004;transition:transform .5s}
+@media(hover:none){.cloud{display:none}.b3::after{display:none}}
+@media(max-width:700px){
+html{--mula:url(mula-telefon.jpg);scroll-padding-top:8px}
+body{background:linear-gradient(#6b1427,#33070f 900px);background-color:var(--deep)}
+header{box-shadow:0 3px 0 #7d5110}header::before,.cloud{display:none}
+header .wrap{flex-wrap:nowrap;gap:12px;padding-block:9px}
+.crest{width:58px;filter:none}header .ttl{flex:1 1 0}
+h1{font-size:clamp(21px,6.3vw,28px);text-shadow:0 1px 0 #c98f27,0 2px 0 #86590e}
+header p{font-size:13px;line-height:1.3;margin-top:4px}
+header nav{padding-bottom:5px}header nav a{min-height:44px;padding:0 15px}
+#peta{padding-top:12px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.b3{box-shadow:inset 0 1.5px 0 #ffffff80,0 5px 0 var(--s)}
+.b3:hover,.b3.hot{transform:none;filter:none;box-shadow:inset 0 1.5px 0 #ffffff80,0 5px 0 var(--s)}
+.b3:active{transform:translateY(4px);box-shadow:0 1px 0 var(--s)}
+.stage{perspective:none}.map{aspect-ratio:10/11;transform-style:flat;transition:none}
+.pic{border-width:3px;border-radius:20px;box-shadow:0 7px 0 #8a5a10}
+.pin,.pin:hover,.pin.hot,.stage:hover .pin:not(:hover,.hot){transform:none}
+.pin{translate:-50% calc(-100% - 10px);gap:6px;padding:4px 9px 4px 4px;min-height:44px;border-radius:12px;font-size:13px;line-height:1.1;box-shadow:inset 0 0 0 1.5px var(--gold),0 4px 0 #b27a1d;transition:transform .3s,opacity .25s}
+.pin:hover,.pin.hot{box-shadow:inset 0 0 0 1.5px var(--gold),0 4px 0 #b27a1d}
+.pin:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px var(--c),0 1px 0 #b27a1d}
+.pin::after{top:calc(100% + 3px);width:14px;height:9px;margin-left:-7px}
+.pin svg{width:32px;height:32px;padding:6px;border-radius:9px;box-shadow:none}
+.pin:hover svg,.pin.hot svg,.mods a:hover svg{transform:none}
+.stage .bina .pin{transform:translateY(-26px)}
+}
 @media(max-width:900px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.scroll{overflow-x:auto;margin:0 -12px;padding:4px 12px 40px}.stage{width:680px}.mods{margin-top:6px;gap:18px 12px}.mods a{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}.crest{width:70px}header .ttl{flex-basis:200px}header nav{width:100%}header nav a{flex:1}.ctl button{padding:0 13px}}
 </style>
 <main><section id="peta" class="wrap"><div class="ctl"><button class="b3" id="v3" aria-pressed="true">Pandangan 3D</button><button class="b3" id="vt" aria-pressed="false">Dari atas</button></div>
-<div class="scroll"><div class="stage"><div class="map bina" id="map"><div class="pic"><img id="i3" class="off" src="sekolah-3d.jpg" alt="Peta 3D SK Taman Daya dari pandangan serong atas"><img id="it" class="off" src="sekolah-atas.jpg" alt=""><video id="vid" src="bina.mp4" muted playsinline preload="auto" aria-hidden="true"></video><i class="cloud"></i><i class="cloud"></i></div></div></div></div>
+<div class="scroll"><div class="stage"><div class="map bina" id="map"><div class="pic"><img id="i3" class="off" alt="Peta 3D SK Taman Daya dari pandangan serong atas" decoding="async"><img id="it" class="off" alt="Peta SK Taman Daya dari atas" decoding="async"><video id="vid" muted playsinline preload="none" aria-hidden="true"></video><canvas id="kan" width="480" height="528" aria-hidden="true"></canvas><i class="cloud"></i><i class="cloud"></i></div></div></div></div>
 <div class="mods" id="mods"></div></section>
 <style>
-#takwim{padding-block:56px}
+#takwim{padding-block:56px}.tab{display:none}
 .th{display:flex;flex-wrap:wrap;align-items:end;gap:12px 24px;margin-bottom:22px}
 h2{font-weight:800;font-size:clamp(25px,2.9vw,40px);color:var(--gold);text-shadow:0 2px 0 #7d5110,0 6px 10px #0008;flex:1 1 300px}
 .tg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;align-items:start}
@@ -97,10 +122,22 @@ li .ev:hover{transform:translateX(4px);box-shadow:0 3px 0 var(--c)}
 .ev strong{display:block;line-height:1.25;overflow-wrap:anywhere}.ev em{font-style:normal;font-size:14px}
 .nota{margin:22px 0 0;font-weight:600}
 @media(max-width:1080px){.tg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.pg{grid-template-columns:minmax(0,1fr)}.d{padding:4px 1px}.d i{width:8px;height:8px;margin:1px .5px}}
+.lagi{display:none}
+@media(max-width:700px){
+.mods{margin-top:26px;gap:15px 12px}.mods a{min-height:72px;gap:10px;padding:9px 11px;font-size:15px}.mods svg{width:42px;height:42px;padding:9px;border-radius:12px;box-shadow:none}
+#takwim{padding-block:40px calc(36px + env(safe-area-inset-bottom))}.th{margin-bottom:14px}h2{font-size:25px;text-shadow:0 2px 0 #7d5110}
+.card,.pn:hover{box-shadow:0 6px 0 #b98a38;transform:none}.tg{gap:24px}
+.cal{padding:14px 10px 18px}.ch{margin-bottom:10px}.dg{gap:7px 4px}
+.d{min-height:46px;padding:4px 0;border-radius:10px;box-shadow:0 3px 0 #e2c78f;transition:none;line-height:1.35}.d:hover{transform:none;box-shadow:0 3px 0 #e2c78f}.d i{width:7px;height:7px;margin:0 .5px;border:0}
+.ev{transition:none}li .ev:hover{transform:none;box-shadow:0 3px 0 #ecd6a5}
+.tab{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-bottom:18px}.tab button{min-height:48px;padding:4px 8px;font-size:14px;line-height:1.15;opacity:.72}.tab [aria-pressed=true]{opacity:1;outline:2.5px solid var(--gold);outline-offset:2px}
+.pg{display:block}.pn{display:none}.pn.buka{display:flex}
+.pn ul{max-height:none;overflow:visible;min-height:0}.pn ul:not(.semua) li:nth-child(n+6){display:none}
+.pn ul:not(.semua):has(li:nth-child(6))+.lagi{display:block;min-height:46px;margin:0 12px 18px}
+}
 </style>
 <section id="takwim" class="wrap"><div class="th"><h2>Takwim Kokurikulum</h2></div>
-<div class="tg"><div class="card cal" id="cal"><div class="ch"><button class="b3" id="kiri" aria-label="Bulan sebelum">‹</button><b id="bln" aria-live="polite"></b><button class="b3" id="kanan" aria-label="Bulan seterusnya">›</button></div><div class="dg" id="dg"></div><div class="hr" id="hr" aria-live="polite"></div></div><div class="pg" id="pg"></div></div>
+<div class="tg"><div class="card cal" id="cal"><div class="ch"><button class="b3" id="kiri" aria-label="Bulan sebelum">‹</button><b id="bln" aria-live="polite"></b><button class="b3" id="kanan" aria-label="Bulan seterusnya">›</button></div><div class="dg" id="dg"></div><div class="hr" id="hr" aria-live="polite"></div></div><div><div class="tab" id="tab" role="group" aria-label="Jenis takwim"></div><div class="pg" id="pg"></div></div></div>
 <p class="nota" id="nota" role="status">Memuatkan takwim…</p></section></main>
 <script src="takwim-salinan.js"></script>
 <script>
@@ -108,10 +145,10 @@ li .ev:hover{transform:translateX(4px);box-shadow:0 3px 0 var(--c)}
 const RED=['#c8102e','#740718'],BLUE=['#1f4fa3','#0f2a5e'],GREEN=['#24734a','#0f4128'],AMBER=['#a8640a','#5f3703'];
 // Pautan modul: tukar alamat dalam url jika laman berubah
 const MODUL=[
- {id:'carian',nama:['Carian','unit koko'],url:'https://sites.google.com/moe-dl.edu.my/sdayakoko/carian',c:BLUE,a:[40,23.1],t:[32.5,44.5],i:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>'},
- {id:'kehadiran',nama:['Kehadiran','mingguan'],url:'https://sites.google.com/moe-dl.edu.my/kehadirankoko/kehadiran',c:GREEN,a:[62,50],t:[58,42],i:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 2.5v4M16 2.5v4M8.5 15l2.5 2.5 4.5-4.5"/>'},
- {id:'laporan',nama:['Laporan','mingguan'],url:'https://sites.google.com/moe-dl.edu.my/laporan-perjumpaan/laporan',c:AMBER,a:[81,42.5],t:[64.2,22.9],i:'<path d="M5 2.5h9l5 5v14H5zM14 2.5v5h5M9 17.5v-3M12 17.5v-6M15 17.5v-4"/>'},
- {id:'pajsk',nama:['Pengurusan','PAJSK'],url:'https://sites.google.com/moe-dl.edu.my/sk-taman-daya-pajsk-opr/opr-pajsk',c:RED,a:[16.7,58],t:[46,80.6],i:'<path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3.5c0 4 1.5 5.5 4 6M17 5h3.5c0 4-1.5 5.5-4 6M12 14v4M8 21h8M9.5 18h5"/>'}];
+ {id:'carian',nama:['Carian','unit koko'],url:'https://sites.google.com/moe-dl.edu.my/sdayakoko/carian',c:BLUE,a:[40,23.1],t:[32.5,44.5],pa:[34.9, 25],pt:[22.7, 43],i:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>'},
+ {id:'kehadiran',nama:['Kehadiran','mingguan'],url:'https://sites.google.com/moe-dl.edu.my/kehadirankoko/kehadiran',c:GREEN,a:[62,50],t:[58,42],pa:[53, 51.5],pt:[58, 41],i:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 2.5v4M16 2.5v4M8.5 15l2.5 2.5 4.5-4.5"/>'},
+ {id:'laporan',nama:['Laporan','mingguan'],url:'https://sites.google.com/moe-dl.edu.my/laporan-perjumpaan/laporan',c:AMBER,a:[81,42.5],t:[64.2,22.9],pa:[82, 38.5],pt:[76, 22],i:'<path d="M5 2.5h9l5 5v14H5zM14 2.5v5h5M9 17.5v-3M12 17.5v-6M15 17.5v-4"/>'},
+ {id:'pajsk',nama:['Pengurusan','PAJSK'],url:'https://sites.google.com/moe-dl.edu.my/sk-taman-daya-pajsk-opr/opr-pajsk',c:RED,a:[16.7,58],t:[46,80.6],pa:[19, 58],pt:[40.5, 81],i:'<path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3.5c0 4 1.5 5.5 4 6M17 5h3.5c0 4-1.5 5.5-4 6M12 14v4M8 21h8M9.5 18h5"/>'}];
 const JENIS={perjumpaan:['Perjumpaan koko',BLUE,'<circle cx="8.5" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M2 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16.5 14.5c3 0 5.5 1.5 5.5 5"/>'],aktiviti:['Aktiviti koko',GREEN,'<path d="M12 4 3 20h18zM12 11l-4.5 9M12 11l4.5 9M12 4V2"/>'],mssd:['MSSD / MSSJ',RED,MODUL[3].i],perhimpunan:['Perhimpunan bulanan',AMBER,'<path d="M5 22V3M5 4c5-3 8 3 14 0v9c-6 3-9-3-14 0"/>']};
 const BLN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
 const $=i=>document.getElementById(i),ic=i=>`<svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg>`,cs=c=>`--c:${c[0]};--s:${c[1]}`,p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -119,17 +156,28 @@ const map=$('map'),vid=$('vid'),tenang=matchMedia('(prefers-reduced-motion:reduc
 // ---------- peta
 map.insertAdjacentHTML('beforeend',MODUL.map((m,i)=>`<a class="pin" href="${m.url}" target="_blank" rel="noopener" id="pin-${m.id}" style="${cs(m.c)}">${ic(m.i)}<span>${m.nama.join('<br>')}</span></a>`).join(''));
 $('mods').innerHTML=MODUL.map(m=>`<a class="b3" href="${m.url}" target="_blank" rel="noopener" id="mod-${m.id}" style="${cs(m.c)}">${ic(m.i)}<span>${m.nama.join(' ')}</span></a>`).join('');
-const put=()=>{const k=top?'t':'a';MODUL.forEach(m=>{const e=$('pin-'+m.id);e.style.left=m[k][0]+'%';e.style.top=m[k][1]+'%'});$('i3').classList.toggle('off',top);$('it').classList.toggle('off',!top);$('v3').setAttribute('aria-pressed',!top);$('vt').setAttribute('aria-pressed',top)};
-const siap=()=>{clearTimeout(tmr);if(!map.classList.contains('bina'))return;put();vid.classList.add('off');map.classList.remove('bina');MODUL.forEach((m,i)=>{const e=$('pin-'+m.id);e.style.transitionDelay=i*90+'ms';setTimeout(()=>e.style.transitionDelay='',700)})};
-const bina=()=>{top=false;put();$('i3').classList.add('off');map.classList.add('bina');vid.classList.remove('off');vid.currentTime=0;clearTimeout(tmr);tmr=setTimeout(siap,2600);vid.play().catch(siap)};
-vid.onended=siap;vid.onerror=siap;
-{let ok=0;const go=()=>{if(++ok===2)bina()},im=$('i3');if(im.complete)go();else im.onload=im.onerror=go;if(vid.readyState>3)go();else vid.addEventListener('canplaythrough',go,{once:true});tmr=setTimeout(siap,7000)}
-$('v3').onclick=()=>{siap();top=false;put()};$('vt').onclick=()=>{siap();top=true;put()};
+const fon=matchMedia('(max-width:700px)'),GAMBAR=()=>fon.matches?['sekolah-3d-telefon.jpg','sekolah-atas-telefon.jpg']:['sekolah-3d.jpg','sekolah-atas.jpg'];
+const letak=(e,u)=>{if(e.getAttribute('src')!==u)e.src=u;return e.decode().catch(()=>{})};
+const put=()=>{const k=(fon.matches?'p':'')+(top?'t':'a');MODUL.forEach(m=>{const e=$('pin-'+m.id);e.style.left=m[k][0]+'%';e.style.top=m[k][1]+'%'});$('i3').classList.toggle('off',top);$('it').classList.toggle('off',!top);$('v3').setAttribute('aria-pressed',!top);$('vt').setAttribute('aria-pressed',top)};
+let sedia,main=0;const selesai=new Promise(r=>sedia=r),lapis=()=>fon.matches?$('kan'):vid;
+const siap=()=>{clearTimeout(tmr);main++;if(!map.classList.contains('bina'))return;put();vid.classList.add('off');$('kan').classList.add('off');map.classList.remove('bina');sedia()};
+// Telefon: bingkai dilukis ikut masa sebenar, jadi telefon perlahan melangkau bingkai dan tempoh kekal 1.4 saat
+const BIL=30,TEMPOH=1400,LAJUR=5,SAIZ=[480,528];let helai;
+const muatHelai=()=>helai||=Promise.all([1,2].map(async n=>{const i=new Image();i.src=`bina-telefon-${n}.webp`;await i.decode();return i})).catch(e=>{helai=null;throw e});
+const lukisBingkai=(H,n)=>{const[w,h]=SAIZ,j=n%15;$('kan').getContext('2d',{alpha:false}).drawImage(H[n<15?0:1],j%LAJUR*w,(j/LAJUR|0)*h,w,h,0,0,w,h)};
+const bina=async()=>{const no=++main,masih=()=>no===main;top=false;put();map.classList.add('bina');$('i3').classList.add('off');clearTimeout(tmr);tmr=setTimeout(()=>masih()&&siap(),6000);
+ vid.classList.toggle('off',fon.matches);$('kan').classList.toggle('off',!fon.matches);
+ try{if(fon.matches){const[H]=await Promise.all([muatHelai(),letak($('i3'),GAMBAR()[0])]);if(!masih())return;lukisBingkai(H,15);lukisBingkai(H,0);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));let t0,akhirB=-1;
+   const gerak=t=>{if(!masih())return;t0??=t;const n=Math.min(BIL-1,(t-t0)/TEMPOH*BIL|0);if(n!==akhirB)lukisBingkai(H,akhirB=n);if(t-t0<TEMPOH)requestAnimationFrame(gerak);else siap()};requestAnimationFrame(gerak)}
+  else{await letak($('i3'),GAMBAR()[0]);if(!masih())return;if(!vid.getAttribute('src'))vid.src='bina.mp4';vid.currentTime=0;await vid.play()}}catch{if(masih())siap()}};
+vid.onended=siap;
+bina();
+fon.addEventListener('change',()=>{siap();letak($('i3'),GAMBAR()[0]);if(top||$('it').src)letak($('it'),GAMBAR()[1]);put()});
+$('v3').onclick=()=>{siap();top=false;put()};$('vt').onclick=async()=>{siap();top=true;put();$('i3').classList.remove('off');await letak($('it'),GAMBAR()[1]);put()};
 // aplikasi telefon yang dibuka semula dari latar belakang turut memainkan animasi
 let pergi=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)pergi=Date.now();else if(pergi&&Date.now()-pergi>60000&&(matchMedia('(display-mode:standalone)').matches||navigator.standalone))bina()});addEventListener('pageshow',e=>{if(e.persisted)bina()});
-if(!tenang&&matchMedia('(hover:hover)').matches){const st=map.parentElement;st.onpointermove=e=>{const r=st.getBoundingClientRect();map.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*5}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*4}deg)`};st.onpointerleave=()=>map.style.transform=''}
+if(!tenang&&!fon.matches&&matchMedia('(hover:hover)').matches){const st=map.parentElement;st.onpointermove=e=>{const r=st.getBoundingClientRect();map.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*5}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*4}deg)`};st.onpointerleave=()=>map.style.transform=''}
 MODUL.forEach(m=>{const p=$('pin-'+m.id),b=$('mod-'+m.id);for(const[x,y]of[[p,b],[b,p]]){x.onpointerenter=x.onfocus=()=>y.classList.add('hot');x.onpointerleave=x.onblur=()=>y.classList.remove('hot')}});
-const sc=map.parentElement.parentElement;sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)*.6;
 // ---------- takwim daripada Google Sheet
 const SHEET='1rwUIRsGqRpm7vjhPu9jJ4Wy1AlOp2mJ_ZkHf0sYbuiU',TAB={perjumpaan:0,aktiviti:1619556077,mssd:2066554026,perhimpunan:1193274954},TAHUN=2027;
 const HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],kemas=x=>String(x??'').replace(/\s+/g,' ').trim(),ada=x=>x&&!/^[–—-]+$/.test(x);
@@ -161,8 +209,11 @@ const lukis=()=>{const t0=iso(new Date()),y=bulan.getFullYear(),m=bulan.getMonth
  $('dg').innerHTML=h;
  for(const k in JENIS){const A=L.filter(e=>e.jenis===k),U=A.filter(e=>(e.tamat||e.tarikh)>=t0);$('l-'+k).innerHTML=(U.length?U:A.slice(-3)).map(e=>`<li>${baris(e)}</li>`).join('')||'<li>Belum ada tarikh.</li>'}
  const E=hari?pada(hari):L.filter(e=>(e.tamat||e.tarikh)>=t0).slice(0,3);$('hr').innerHTML=`<b>${hari?`${HARI[ff(hari).getDay()]}, ${+hari.slice(8)} ${BLN[+hari.slice(5,7)-1]}`:'Acara terdekat'}</b>`+(E.map(baris).join('')||'<span>Tiada acara pada hari ini.</span>')};
-$('pg').innerHTML=Object.entries(JENIS).map(([k,j])=>`<section class="card pn" data-k="${k}" style="${cs(j[1])}"><h3>${ic(j[2])}${j[0]}</h3><ul id="l-${k}" tabindex="0" aria-label="${j[0]}"></ul></section>`).join('');
-$('pg').querySelectorAll('.pn').forEach(e=>{e.onpointerenter=()=>$('cal').dataset.k=e.dataset.k;e.onpointerleave=()=>delete $('cal').dataset.k});
+$('pg').innerHTML=Object.entries(JENIS).map(([k,j])=>`<section class="card pn" data-k="${k}" style="${cs(j[1])}"><h3>${ic(j[2])}${j[0]}</h3><ul id="l-${k}" tabindex="0" aria-label="${j[0]}"></ul><button class="b3 lagi" data-l="${k}">Lihat semua</button></section>`).join('');
+$('tab').innerHTML=Object.entries(JENIS).map(([k,j])=>`<button class="b3" data-t="${k}" style="${cs(j[1])}">${j[0]}</button>`).join('');
+const pilih=k=>{$('tab').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));$('pg').querySelectorAll('.pn').forEach(p=>p.classList.toggle('buka',p.dataset.k===k))};pilih('perjumpaan');
+$('tab').onclick=e=>{const b=e.target.closest('[data-t]');if(b)pilih(b.dataset.t)};$('pg').onclick=e=>{const b=e.target.closest('[data-l]');if(b)$('l-'+b.dataset.l).classList.add('semua')};
+if(matchMedia('(hover:hover)').matches)$('pg').querySelectorAll('.pn').forEach(e=>{e.onpointerenter=()=>$('cal').dataset.k=e.dataset.k;e.onpointerleave=()=>delete $('cal').dataset.k});
 const alih=n=>{bulan=new Date(bulan.getFullYear(),bulan.getMonth()+n,1);hari=null;lukis()};$('kiri').onclick=()=>alih(-1);$('kanan').onclick=()=>alih(1);
 $('dg').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;hari=hari===b.dataset.d?null:b.dataset.d;const f=b.dataset.d;lukis();$('dg').querySelector(`[data-d="${f}"]`).focus({preventScroll:true})};
 const KUNCI='koko-central-takwim';let mentah={...window.SALINAN},masa='30 Disember 2026';
@@ -173,7 +224,8 @@ const segar=async()=>{if(sibuk)return;sibuk=true;const K=Object.keys(TAB),R=awai
  if(gagal)$('nota').textContent=`Google Sheet tidak dapat dicapai sepenuhnya. Takwim yang dipaparkan mungkin salinan pada ${masa}.`;
  else{const d=new Date();masa=`${d.getDate()} ${BLN[d.getMonth()]} ${d.getFullYear()}, ${p2(d.getHours())}:${p2(d.getMinutes())}`;$('nota').textContent=`Takwim dibaca terus dari Google Sheet pada ${masa}.`;try{localStorage.setItem(KUNCI,JSON.stringify({m:mentah,t:masa}))}catch{}}
  if(gagal<K.length)susun()};
-segar();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-akhir>300000)segar()});addEventListener('online',segar);
-/*PWA*/if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});/*/PWA*/
+// Kerja lain menunggu animasi tamat supaya telefon tidak tersekat
+selesai.then(()=>setTimeout(segar,300));document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-akhir>300000)segar()});addEventListener('online',segar);
+/*PWA*/if('serviceWorker'in navigator&&isSecureContext)selesai.then(()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').catch(()=>{}),1500));/*/PWA*/
 }
 </script></body></html>

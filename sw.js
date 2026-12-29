@@ -1,7 +1,9 @@
 // Tukar nombor versi setiap kali fail dalam repo dikemas kini
-const VERSI = 'koko-central-v1';
-const FAIL = ['./', 'index.html', 'takwim-salinan.js', 'manifest.webmanifest', 'sekolah-3d.jpg', 'sekolah-atas.jpg', 'mula.jpg', 'bina.mp4', 'lencana.png', 'icon-192.png', 'icon-512.png'];
-self.addEventListener('install', e => e.waitUntil(caches.open(VERSI).then(c => c.addAll(FAIL.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting())));
+const VERSI = 'koko-central-v2';
+const ASAS = ['./', 'index.html', 'takwim-salinan.js', 'manifest.webmanifest', 'lencana.png', 'icon-192.png'];
+// Fail telefon disimpan awal. Fail saiz komputer hanya disimpan apabila digunakan pada komputer
+const TELEFON = ['mula-telefon.jpg', 'bina-telefon-1.webp', 'bina-telefon-2.webp', 'sekolah-3d-telefon.jpg', 'sekolah-atas-telefon.jpg'];
+self.addEventListener('install', e => e.waitUntil(caches.open(VERSI).then(c => c.addAll(ASAS.map(f => new Request(f, {cache: 'reload'}))).then(() => c.addAll(TELEFON))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('koko-central-') && n !== VERSI).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 
 // Safari meminta video sebahagian demi sebahagian, jadi jawab dengan 206
@@ -21,7 +23,13 @@ self.addEventListener('fetch', e => {
       e.respondWith(fetch(r).catch(() => caches.match('index.html')));
       return;
     }
-    e.respondWith(caches.match(r, {ignoreSearch: true, ignoreVary: true}).then(c => c ? sebahagian(r, c) : fetch(r)));
+    e.respondWith(caches.match(r, {ignoreSearch: true, ignoreVary: true}).then(c => {
+      if (c) return sebahagian(r, c);
+      return fetch(r).then(x => {
+        if (x.status === 200) { const y = x.clone(); e.waitUntil(caches.open(VERSI).then(k => k.put(r, y))); }
+        return x;
+      });
+    }));
   } else if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
     e.respondWith(caches.open(VERSI).then(async c => (await c.match(r)) || fetch(r).then(x => { if (x.ok || x.type === 'opaque') c.put(r, x.clone()); return x; })));
   }

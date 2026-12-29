@@ -36,4 +36,5 @@ Tanpa internet, sistem memaparkan takwim terakhir yang pernah dimuatkan.
 ## Mengubah sistem
 
 - **Pautan modul:** cari `const MODUL` dalam `index.html`.
-- **Selepas mengubah gambar, video atau ikon:** tukar `koko-central-v1` kepada `koko-central-v2` dalam `sw.js` supaya telefon mengambil fail baharu.
+- **Selepas mengubah gambar, video atau ikon:** tukar `koko-central-v2` kepada `koko-central-v3` dalam `sw.js` supaya telefon mengambil fail baharu.
+- **Fail khas telefon:** fail yang namanya ada `telefon` dipakai pada skrin sempit (700px ke bawah). Fail lain untuk komputer dan tablet.
