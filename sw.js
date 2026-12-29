@@ -1,56 +1,29 @@
-/* KOKO CENTRAL: cache khusus untuk laluan repository ini. */
-const SCOPE = new URL(self.registration.scope);
-const PREFIX = 'koko-central-sktd-' + SCOPE.pathname + '-';
-const CACHE = PREFIX + 'v3';
-const APP_SHELL = [
-  './index.html','./manifest.webmanifest','./assets/lencana.webp',
-  './assets/jata-negara.svg','./assets/sekolah.webp',
-  './assets/icons/koko-sdaya-32.png','./assets/icons/koko-sdaya-180.png',
-  './assets/icons/koko-sdaya-192.png','./assets/icons/koko-sdaya-512.png',
-  './assets/icons/koko-sdaya-maskable-512.png'
-].map(p => new URL(p, SCOPE).href);
-const HOME = new URL('./index.html', SCOPE).href;
+// Tukar nombor versi setiap kali fail dalam repo dikemas kini
+const VERSI = 'koko-central-v1';
+const FAIL = ['./', 'index.html', 'takwim-salinan.js', 'manifest.webmanifest', 'sekolah-3d.jpg', 'sekolah-atas.jpg', 'mula.jpg', 'bina.mp4', 'lencana.png', 'icon-192.png', 'icon-512.png'];
+self.addEventListener('install', e => e.waitUntil(caches.open(VERSI).then(c => c.addAll(FAIL.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('koko-central-') && n !== VERSI).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache =>
-    cache.addAll(APP_SHELL.map(url => new Request(url, {cache: 'reload'})))
-  ).then(() => self.skipWaiting()));
-});
-self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(key => key.startsWith(PREFIX) && key !== CACHE)
-      .map(key => caches.delete(key))
-  )).then(() => self.clients.claim()));
-});
-self.addEventListener('fetch', event => {
-  const req = event.request, url = new URL(req.url);
-  if(req.method !== 'GET' || url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
+// Safari meminta video sebahagian demi sebahagian, jadi jawab dengan 206
+async function sebahagian(req, res) {
+  const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') || '');
+  if (!m || res.status !== 200) return res;
+  const b = await res.arrayBuffer(), n = b.byteLength;
+  const a = m[1] ? +m[1] : Math.max(0, n - +m[2]), z = m[1] && m[2] ? Math.min(+m[2], n - 1) : n - 1;
+  return new Response(b.slice(a, z + 1), {status: 206, headers: {'Content-Type': res.headers.get('Content-Type') || 'video/mp4', 'Content-Range': `bytes ${a}-${z}/${n}`, 'Content-Length': String(z - a + 1), 'Accept-Ranges': 'bytes'}});
+}
 
-  // Navigation: network first, then the cached dashboard with built-in calendar.
-  if(req.mode === 'navigate'){
-    event.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      try {
-        const response = await fetch(req);
-        if(response.ok && (url.pathname === SCOPE.pathname || url.pathname === new URL(HOME).pathname)){
-          await cache.put(HOME, response.clone());
-        }
-        return response;
-      } catch {
-        return (await cache.match(HOME)) || Response.error();
-      }
-    })());
-    return;
+self.addEventListener('fetch', e => {
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== 'GET') return;
+  if (u.origin === location.origin) {
+    if (r.mode === 'navigate') {
+      e.respondWith(fetch(r).catch(() => caches.match('index.html')));
+      return;
+    }
+    e.respondWith(caches.match(r, {ignoreSearch: true, ignoreVary: true}).then(c => c ? sebahagian(r, c) : fetch(r)));
+  } else if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
+    e.respondWith(caches.open(VERSI).then(async c => (await c.match(r)) || fetch(r).then(x => { if (x.ok || x.type === 'opaque') c.put(r, x.clone()); return x; })));
   }
-  // App assets only; never cache the Google Sheets / Apps Script live endpoints.
-  if(APP_SHELL.includes(url.href)){
-    event.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      const cached = await cache.match(req);
-      if(cached) return cached;
-      const response = await fetch(req);
-      if(response.ok) await cache.put(req, response.clone());
-      return response;
-    })());
-  }
+  // Google Sheet sentiasa dibaca terus dari internet, tidak disimpan di sini
 });

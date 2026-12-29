@@ -1,19 +1,17 @@
 {
-  "id": "./index.html",
-  "name": "KOKO CENTRAL 2027 | SK Taman Daya",
-  "short_name": "KOKO SDAYA",
-  "description": "Dashboard Pengurusan Kokurikulum SK Taman Daya 2027",
-  "lang": "ms-MY",
-  "start_url": "./index.html",
+  "id": "./",
+  "name": "Koko Central 2027 SK Taman Daya",
+  "short_name": "Koko Central",
+  "description": "Dashboard kokurikulum SK Taman Daya",
+  "lang": "ms",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#f0f5f8",
-  "theme_color": "#07182d",
-  "categories": ["education", "productivity"],
+  "background_color": "#5a0f20",
+  "theme_color": "#5a0f20",
   "icons": [
-    {"src":"assets/icons/koko-sdaya-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-    {"src":"assets/icons/koko-sdaya-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
-    {"src":"assets/icons/koko-sdaya-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
